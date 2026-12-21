@@ -12,9 +12,7 @@ describe('routing', () => {
 
   it('supports deep links to an episode', async () => {
     renderWithRouter('/podcast/2/episode/101');
-    expect(
-      await screen.findByRole('heading', { name: /episode 101 of song exploder/i }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Wilco - Magnetized' })).toBeInTheDocument();
   });
 
   it('navigates home when clicking the app title', async () => {

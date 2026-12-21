@@ -1,0 +1,25 @@
+.text {
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.plain {
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* :where() no suma especificidad, asi estos estilos base son faciles de sobreescribir. */
+.text :where(p) {
+  margin: 0 0 var(--space-2);
+}
+
+.text :where(a) {
+  color: var(--color-brand);
+  text-decoration: underline;
+}
+
+.text :where(img) {
+  height: auto;
+}
