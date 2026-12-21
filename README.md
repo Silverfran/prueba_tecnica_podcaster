@@ -14,3 +14,24 @@ CSS Modular - Estilos definidos a partir del enunciado, sin uso de librerias ext
 DOMPurify - Para sanear el codigo html que retorna la API de apple como lo expecifica en enunciado
 ESLint Husky Prettier - Para formato de codigo y minimizar warnings y errores
 Test relegados al asistente IA por optimizacion de tiempo y eficiencia.
+
+**Arquitectura**
+Single-page vertical divida en capas: ui(componentes) -> infraestructura(api + cache) -> dominio <- applicacion (hooks context)
+
+**Estructura carpetas**
+src/
+├── domain/
+│ ├── models/
+│ └── repositories/
+├── application/
+├── infrastructure/
+│ ├── api/
+│ ├── mappers/
+│ └── cache/
+├── ui/
+│ ├── components/
+│ ├── layouts/
+│ └── pages/
+├── app/
+├── styles/
+└── test/
