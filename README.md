@@ -19,6 +19,8 @@ Test relegados al asistente IA por optimizacion de tiempo y eficiencia.
 Single-page vertical divida en capas: ui(componentes) -> infraestructura(api + cache) -> dominio <- applicacion (hooks context)
 
 **Estructura carpetas**
+
+```text
 src/
 ├── domain/
 │ ├── models/
@@ -35,3 +37,43 @@ src/
 ├── app/
 ├── styles/
 └── test/
+```
+
+**Puesta en marcha**
+
+Requisito: Node 22.12 o superior (la version de referencia esta en `.nvmrc`).
+
+```bash
+npm install
+npm run start:dev
+npm run start:prod
+```
+
+- `start:dev` genera el build de desarrollo (sin minimizar, con sourcemaps) y lo sirve en http://localhost:4173
+- `start:prod` genera el build de produccion (minimizado) y lo sirve en la misma URL
+- `npm run dev` levanta el servidor de desarrollo con recarga en caliente en http://localhost:5173
+
+**Scripts**
+
+| Script                  | Que hace                                                                |
+| ----------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`           | Servidor de desarrollo de Vite con recarga en caliente                  |
+| `npm run build:dev`     | Build de desarrollo en `dist-dev/`, sin minimizar y con sourcemaps      |
+| `npm run build`         | Build de produccion en `dist/`, minimizado                              |
+| `npm run start:dev`     | `build:dev` y lo sirve                                                  |
+| `npm run start:prod`    | `build` y lo sirve                                                      |
+| `npm run typecheck`     | Validacion de tipos con TypeScript en modo estricto                     |
+| `npm run lint`          | ESLint con reglas de tipos; falla ante cualquier warning                |
+| `npm run format`        | Formatea el codigo con Prettier                                         |
+| `npm test`              | Ejecuta los tests una vez                                               |
+| `npm run test:coverage` | Tests con reporte de cobertura                                          |
+| `npm run validate`      | Tipos, lint, formato y tests: lo mismo que revisa la CI antes del build |
+
+**Calidad y flujo de trabajo**
+
+- Commits con el formato de Conventional Commits, validados por commitlint en el hook `commit-msg`.
+- En cada commit, lint-staged ejecuta ESLint (sin warnings permitidos) y Prettier sobre los archivos modificados.
+- GitHub Actions ejecuta tipos, lint, formato, tests con cobertura y ambos builds en cada PR y en cada push a `master`.
+- Tests con Vitest, Testing Library y MSW: cualquier request sin mock hace fallar el test, asi ningun test depende de la red real.
+- ESLint fijado en la version 9: `eslint-plugin-jsx-a11y` todavia no declara soporte para ESLint 10.
+- La API de iTunes se consume por la ruta propia `/itunes`, que el servidor de Vite y Vercel reenvian a Apple, para evitar los errores de CORS.
