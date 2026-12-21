@@ -119,3 +119,12 @@ npm run start:prod
 | (sin especificar)                                    | En pantallas de menos de 480 px la tabla oculta la columna de fecha                                    | Los titulos se siguen leyendo bien en el movil; en escritorio la tabla es igual al diseno                    |
 | La vista de episodio muestra "el titulo del podcast" | Se muestra el titulo del episodio                                                                      | El diseno muestra el titulo del episodio ("Wilco - Magnetized") y el del podcast ya esta en la barra lateral |
 | Mostrar la descripcion HTML interpretada             | Se interpreta despues de sanearla con DOMPurify; los enlaces abren en otra pestana                     | El HTML llega de feeds de terceros: mostrarlo sin sanear permitiria inyectar scripts (XSS)                   |
+
+**Uso de LLM's Claude VScode Extension, como acelerador de desarrollo.**
+Orquestacion de configuracion para eslint prettier husky para alinear el codigo con convenciones actuales para chequeos de pre-commits, PR, github actions.
+Generacion asistida de TEST y revision de codigo, en particular el asistente detecto que allorigins dejaba las peticiones colgadas; a partir de ahi decidi usar una ruta propia `/itunes` con allorigins como respaldo y timeout. Tambien detecto que un `npm install` con el Node del sistema (22.8) resolvia versiones incompatibles de las dependencias de test.
+
+**Lo que decidi y controle yo**
+El alcance, el stack y la estructura de carpetas, definidos antes de escribir codigo.
+El push, los PRs, los merges y los tags, revisando el CI antes de cada merge.
+Deployment en vercel
