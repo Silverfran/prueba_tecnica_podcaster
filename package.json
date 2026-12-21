@@ -65,5 +65,8 @@
     "*.{js,json,css,md,yml,html}": [
       "prettier --write"
     ]
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }
