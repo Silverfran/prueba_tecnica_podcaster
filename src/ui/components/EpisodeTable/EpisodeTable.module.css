@@ -1,0 +1,46 @@
+.table {
+  width: 100%;
+  font-size: var(--font-size-sm);
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table th {
+  border-bottom-width: 2px;
+}
+
+.table tbody tr:nth-child(odd) {
+  background: var(--color-row-alt);
+}
+
+.date,
+.duration {
+  white-space: nowrap;
+}
+
+/* Necesita el prefijo .table para ganarle a la alineacion a la izquierda de arriba. */
+.table th.duration,
+.table td.duration {
+  text-align: right;
+}
+
+.link {
+  color: var(--color-brand);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* En pantallas pequenas se oculta la fecha para que los titulos se lean bien. */
+@media (max-width: 480px) {
+  .date {
+    display: none;
+  }
+}

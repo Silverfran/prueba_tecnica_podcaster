@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import type { Podcast } from '@/domain/models/Podcast';
+import type { PodcastDetail } from '@/domain/models/PodcastDetail';
 import type { PodcastRepository } from '@/domain/repositories/PodcastRepository';
 
 import { ONE_DAY_MS } from '../cache/Cache';
@@ -12,9 +13,18 @@ const podcasts: Podcast[] = [
   { id: '1', title: 'Song Exploder', author: 'Song Exploder', imageUrl: '', description: '' },
 ];
 
+const detail = (id: string): PodcastDetail => ({
+  podcast: { id, title: `Podcast ${id}`, author: '', imageUrl: '', description: '' },
+  episodeCount: 0,
+  episodes: [],
+});
+
 function setup() {
   let now = 0;
-  const inner = { getTopPodcasts: vi.fn().mockResolvedValue(podcasts) } satisfies PodcastRepository;
+  const inner = {
+    getTopPodcasts: vi.fn().mockResolvedValue(podcasts),
+    getPodcastDetail: vi.fn((id: string) => Promise.resolve(detail(id))),
+  } satisfies PodcastRepository;
   const cache = new LocalStorageCache({ ttlMs: ONE_DAY_MS, now: () => now });
   const repository = new CachedPodcastRepository(inner, cache);
   const advance = (ms: number) => {
@@ -58,5 +68,19 @@ describe('CachedPodcastRepository', () => {
 
     await expect(repository.getTopPodcasts()).rejects.toThrow('network down');
     await expect(repository.getTopPodcasts()).resolves.toEqual(podcasts);
+  });
+
+  it('caches each podcast detail under its own key', async () => {
+    const { inner, repository, advance } = setup();
+
+    await repository.getPodcastDetail('1');
+    await repository.getPodcastDetail('2');
+    advance(ONE_DAY_MS - 1);
+    await expect(repository.getPodcastDetail('1')).resolves.toEqual(detail('1'));
+    expect(inner.getPodcastDetail).toHaveBeenCalledTimes(2);
+
+    advance(2);
+    await repository.getPodcastDetail('1');
+    expect(inner.getPodcastDetail).toHaveBeenCalledTimes(3);
   });
 });

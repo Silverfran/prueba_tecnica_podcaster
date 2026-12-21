@@ -96,12 +96,17 @@ npm run start:prod
 - La cache es un decorador del repositorio (`CachedPodcastRepository`): ni el cliente de la API ni los hooks saben que existe.
 - Las peticiones simultaneas al mismo recurso comparten una sola llamada (React StrictMode monta los efectos dos veces en desarrollo).
 - Los errores no se guardan, y un fallo del almacenamiento (cuota llena, modo privado) se trata como si no hubiera cache.
+- Cada podcast se guarda con su propia clave (`podcast-detail:<id>`) y la misma caducidad de un dia.
+- El lookup de iTunes no trae la descripcion del podcast; se toma del top 100, que ya esta en cache, asi que abrir un podcast desde la vista principal cuesta una sola peticion.
 - Resultado: despues de la primera visita, la vista principal se pinta sin esperar a la red y la API recibe una peticion por usuario al dia.
 
 **Decisiones respecto al enunciado**
 
-| El enunciado dice                         | Decision                                                                                               | Motivo                                                                                     |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Usar allorigins.win para acceder a la API | Ruta propia `/itunes` como opcion principal y allorigins como respaldo, con timeout de 8 s por intento | allorigins dejaba las peticiones colgadas mas de 20 s mientras Apple respondia al instante |
-| Errores solo en consola                   | Se registran en consola con su traza y la vista muestra ademas un mensaje breve                        | Una pagina en blanco no indica que algo fallo                                              |
-| Filtrar por titulo y autor                | El filtro ignora mayusculas y acentos                                                                  | Artistas como Tiësto son dificiles de buscar con un teclado sin acentos                    |
+| El enunciado dice                                   | Decision                                                                                               | Motivo                                                                                     |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Usar allorigins.win para acceder a la API           | Ruta propia `/itunes` como opcion principal y allorigins como respaldo, con timeout de 8 s por intento | allorigins dejaba las peticiones colgadas mas de 20 s mientras Apple respondia al instante |
+| Errores solo en consola                             | Se registran en consola con su traza y la vista muestra ademas un mensaje breve                        | Una pagina en blanco no indica que algo fallo                                              |
+| Filtrar por titulo y autor                          | El filtro ignora mayusculas y acentos                                                                  | Artistas como Tiësto son dificiles de buscar con un teclado sin acentos                    |
+| Mostrar el numero de episodios que tiene el podcast | Se usa `trackCount` del lookup (el total), no la cantidad de los 20 episodios obtenidos                | Coincide con el enunciado y con el diseno ("Episodes: 66" con menos filas listadas)        |
+| (sin especificar)                                   | Un id de podcast inexistente muestra "This podcast does not exist" con enlace al inicio                | iTunes responde un resultado vacio y una pagina en blanco pareceria un fallo               |
+| (sin especificar)                                   | En pantallas de menos de 480 px la tabla oculta la columna de fecha                                    | Los titulos se siguen leyendo bien en el movil; en escritorio la tabla es igual al diseno  |

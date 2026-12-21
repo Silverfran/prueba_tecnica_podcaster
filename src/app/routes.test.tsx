@@ -10,15 +10,15 @@ describe('routing', () => {
     expect(screen.getByRole('heading', { name: /top music podcasts/i })).toBeInTheDocument();
   });
 
-  it('supports deep links to an episode', () => {
-    renderWithRouter('/podcast/934552872/episode/1000');
+  it('supports deep links to an episode', async () => {
+    renderWithRouter('/podcast/2/episode/101');
     expect(
-      screen.getByRole('heading', { name: /episode 1000 of podcast 934552872/i }),
+      await screen.findByRole('heading', { name: /episode 101 of song exploder/i }),
     ).toBeInTheDocument();
   });
 
   it('navigates home when clicking the app title', async () => {
-    const { router } = renderWithRouter('/podcast/934552872');
+    const { router } = renderWithRouter('/podcast/2');
     await userEvent.click(screen.getByRole('link', { name: 'Podcaster' }));
     expect(router.state.location.pathname).toBe('/');
   });

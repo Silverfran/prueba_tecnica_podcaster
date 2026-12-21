@@ -1,9 +1,12 @@
 import type { Podcast } from '@/domain/models/Podcast';
+import type { PodcastDetail } from '@/domain/models/PodcastDetail';
 import type { PodcastRepository } from '@/domain/repositories/PodcastRepository';
 
 import type { Cache } from '../cache/Cache';
 
 const TOP_PODCASTS_KEY = 'top-podcasts';
+// Cada podcast se guarda con su propia clave y su propia caducidad.
+const podcastDetailKey = (podcastId: string) => `podcast-detail:${podcastId}`;
 
 /**
  * Decorador que agrega cache a cualquier PodcastRepository sin modificarlo (principio
@@ -24,6 +27,10 @@ export class CachedPodcastRepository implements PodcastRepository {
 
   getTopPodcasts(): Promise<Podcast[]> {
     return this.cached(TOP_PODCASTS_KEY, () => this.inner.getTopPodcasts());
+  }
+
+  getPodcastDetail(podcastId: string): Promise<PodcastDetail> {
+    return this.cached(podcastDetailKey(podcastId), () => this.inner.getPodcastDetail(podcastId));
   }
 
   private cached<T>(key: string, load: () => Promise<T>): Promise<T> {
