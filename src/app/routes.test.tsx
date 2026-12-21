@@ -7,7 +7,7 @@ import { renderWithRouter } from '@/test/renderWithRouter';
 describe('routing', () => {
   it('renders the home view at /', () => {
     renderWithRouter('/');
-    expect(screen.getByRole('heading', { name: /top 100 podcasts/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /top music podcasts/i })).toBeInTheDocument();
   });
 
   it('supports deep links to an episode', () => {

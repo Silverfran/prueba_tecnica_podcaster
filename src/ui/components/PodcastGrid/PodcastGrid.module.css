@@ -1,0 +1,20 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Deja sitio para la imagen que sobresale de la tarjeta; las tarjetas de una fila miden lo mismo. */
+.item {
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--avatar-size) / 2);
+}
+
+.empty {
+  color: var(--color-text-muted);
+  text-align: center;
+}

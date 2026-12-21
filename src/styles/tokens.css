@@ -4,11 +4,14 @@
   --color-text: #333;
   --color-text-muted: #777;
   --color-border: #e5e5e5;
+  --color-border-strong: #ccc;
   --color-surface: #fff;
   --color-row-alt: #f6f6f6;
   --shadow-card: 0 1px 4px rgb(0 0 0 / 0.2);
+  --shadow-card-hover: 0 4px 12px rgb(0 0 0 / 0.25);
 
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-xs: 0.75rem;
   --font-size-sm: 0.8125rem;
   --font-size-md: 1rem;
   --font-size-lg: 1.25rem;
@@ -20,5 +23,7 @@
   --space-5: 2rem;
 
   --radius-sm: 4px;
+  --radius-md: 6px;
   --layout-max-width: 1200px;
+  --avatar-size: 100px;
 }
