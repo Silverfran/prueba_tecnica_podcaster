@@ -4,7 +4,8 @@ export interface Episode {
   title: string;
   /** Fecha en formato ISO 8601. */
   publishedAt: string;
-  durationMs: number;
+  /** `null` cuando la fuente no informa la duracion. */
+  durationMs: number | null;
   /** Puede contener HTML: se sanea antes de mostrarlo. */
   description: string;
   audioUrl: string;

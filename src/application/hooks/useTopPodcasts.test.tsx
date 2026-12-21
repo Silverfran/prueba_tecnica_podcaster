@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { Podcast } from '@/domain/models/Podcast';
 import type { PodcastRepository } from '@/domain/repositories/PodcastRepository';
+import { fakeRepository } from '@/test/fakeRepository';
 
 import { PodcastRepositoryContext } from '../context/PodcastRepositoryContext';
 
@@ -22,7 +23,9 @@ function renderWithRepository(repository: PodcastRepository) {
 
 describe('useTopPodcasts', () => {
   it('starts loading and then exposes the podcasts', async () => {
-    const { result } = renderWithRepository({ getTopPodcasts: () => Promise.resolve(podcasts) });
+    const { result } = renderWithRepository(
+      fakeRepository({ getTopPodcasts: () => Promise.resolve(podcasts) }),
+    );
 
     expect(result.current).toEqual({ status: 'loading' });
     await waitFor(() => {
@@ -34,7 +37,9 @@ describe('useTopPodcasts', () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const failure = new Error('network down');
 
-    const { result } = renderWithRepository({ getTopPodcasts: () => Promise.reject(failure) });
+    const { result } = renderWithRepository(
+      fakeRepository({ getTopPodcasts: () => Promise.reject(failure) }),
+    );
 
     await waitFor(() => {
       expect(result.current).toEqual({ status: 'error', error: failure });

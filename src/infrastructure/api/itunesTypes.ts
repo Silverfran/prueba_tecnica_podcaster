@@ -26,3 +26,57 @@ export function isTopPodcastsResponse(value: unknown): value is TopPodcastsRespo
   if (typeof feed !== 'object' || feed === null) return false;
   return !('entry' in feed) || Array.isArray(feed.entry);
 }
+
+/** Primer resultado del lookup: el propio podcast. */
+export interface PodcastLookupResultDto {
+  wrapperType: 'track';
+  kind: 'podcast';
+  collectionId: number;
+  collectionName: string;
+  artistName: string;
+  artworkUrl600?: string;
+  artworkUrl100?: string;
+  trackCount: number;
+}
+
+/** Resto de resultados del lookup: los episodios. */
+export interface EpisodeLookupResultDto {
+  wrapperType: 'podcastEpisode';
+  kind: 'podcast-episode';
+  trackId: number;
+  collectionId: number;
+  trackName: string;
+  releaseDate: string;
+  trackTimeMillis?: number;
+  description?: string;
+  shortDescription?: string;
+  episodeUrl: string;
+}
+
+/** Resultado sin clasificar: se tipa de forma laxa hasta saber de que tipo es. */
+export interface LookupResultDto {
+  wrapperType?: unknown;
+  kind?: unknown;
+}
+
+export interface PodcastLookupResponseDto {
+  resultCount: number;
+  results: LookupResultDto[];
+}
+
+export function isPodcastLookupResponse(value: unknown): value is PodcastLookupResponseDto {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'results' in value &&
+    Array.isArray(value.results)
+  );
+}
+
+export function isPodcastResult(result: LookupResultDto): result is PodcastLookupResultDto {
+  return result.wrapperType === 'track' && result.kind === 'podcast';
+}
+
+export function isEpisodeResult(result: LookupResultDto): result is EpisodeLookupResultDto {
+  return result.wrapperType === 'podcastEpisode';
+}
