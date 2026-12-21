@@ -77,3 +77,31 @@ npm run start:prod
 - Tests con Vitest, Testing Library y MSW: cualquier request sin mock hace fallar el test, asi ningun test depende de la red real.
 - ESLint fijado en la version 9: `eslint-plugin-jsx-a11y` todavia no declara soporte para ESLint 10.
 - La API de iTunes se consume por la ruta propia `/itunes`, que el servidor de Vite y Vercel reenvian a Apple, para evitar los errores de CORS.
+
+**Componentes**
+
+| Componente      | Responsabilidad                                                           |
+| --------------- | ------------------------------------------------------------------------- |
+| `MainLayout`    | Marco comun de todas las rutas: cabecera y contenido                      |
+| `Header`        | Titulo con enlace a la vista principal                                    |
+| `HomePage`      | Carga el top 100, guarda el texto de busqueda y compone la vista          |
+| `PodcastFilter` | Contador de resultados y campo de busqueda; controlado, sin estado propio |
+| `PodcastGrid`   | Rejilla responsive de tarjetas, o un mensaje cuando no hay coincidencias  |
+| `PodcastCard`   | Imagen, titulo y autor de un podcast; enlaza a su detalle                 |
+
+**Cache**
+
+- El listado se guarda en `localStorage` con la fecha en que se obtuvo; pasado un dia se descarta y se vuelve a pedir.
+- Las claves llevan el prefijo `podcaster:v1:`, asi un cambio de version invalida todo lo guardado por versiones anteriores.
+- La cache es un decorador del repositorio (`CachedPodcastRepository`): ni el cliente de la API ni los hooks saben que existe.
+- Las peticiones simultaneas al mismo recurso comparten una sola llamada (React StrictMode monta los efectos dos veces en desarrollo).
+- Los errores no se guardan, y un fallo del almacenamiento (cuota llena, modo privado) se trata como si no hubiera cache.
+- Resultado: despues de la primera visita, la vista principal se pinta sin esperar a la red y la API recibe una peticion por usuario al dia.
+
+**Decisiones respecto al enunciado**
+
+| El enunciado dice                         | Decision                                                                                               | Motivo                                                                                     |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Usar allorigins.win para acceder a la API | Ruta propia `/itunes` como opcion principal y allorigins como respaldo, con timeout de 8 s por intento | allorigins dejaba las peticiones colgadas mas de 20 s mientras Apple respondia al instante |
+| Errores solo en consola                   | Se registran en consola con su traza y la vista muestra ademas un mensaje breve                        | Una pagina en blanco no indica que algo fallo                                              |
+| Filtrar por titulo y autor                | El filtro ignora mayusculas y acentos                                                                  | Artistas como Tiësto son dificiles de buscar con un teclado sin acentos                    |
