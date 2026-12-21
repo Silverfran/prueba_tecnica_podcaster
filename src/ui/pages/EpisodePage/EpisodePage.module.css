@@ -1,0 +1,24 @@
+.episode {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.episode > audio {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.message {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.message a {
+  color: var(--color-brand);
+}

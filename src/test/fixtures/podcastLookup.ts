@@ -45,7 +45,13 @@ export const podcastLookupFixture: PodcastLookupResponseDto = {
     episode(102, 'KT Tunstall - Suddenly I See', '2016-03-01T08:00:00Z', {
       trackTimeMillis: 3_723_000,
     }),
-    episode(103, 'Clipping - Work Work', '2016-02-18T08:00:00Z', { trackTimeMillis: undefined }),
+    // Descripcion con HTML peligroso a proposito, para comprobar el saneado.
+    episode(103, 'Clipping - Work Work', '2016-02-18T08:00:00Z', {
+      trackTimeMillis: undefined,
+      description:
+        'Plain text,\nwith a line break. <script>alert(1)</script>' +
+        '<img src="x" onerror="alert(1)"><a href="https://example.com">Sponsor</a>',
+    }),
   ],
 };
 
