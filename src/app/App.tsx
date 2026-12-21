@@ -1,14 +1,14 @@
 import { createBrowserRouter, RouterProvider } from 'react-router';
 
-import { PodcastRepositoryProvider } from './providers/PodcastRepositoryProvider';
+import { AppProviders } from './providers/AppProviders';
 import { routes } from './routes';
 
 const router = createBrowserRouter(routes);
 
 export function App() {
   return (
-    <PodcastRepositoryProvider>
+    <AppProviders>
       <RouterProvider router={router} />
-    </PodcastRepositoryProvider>
+    </AppProviders>
   );
 }

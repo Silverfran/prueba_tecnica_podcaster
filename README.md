@@ -89,6 +89,13 @@ npm run start:prod
 | `PodcastGrid`   | Rejilla responsive de tarjetas, o un mensaje cuando no hay coincidencias  |
 | `PodcastCard`   | Imagen, titulo y autor de un podcast; enlaza a su detalle                 |
 
+**Indicador de navegacion**
+
+- Las vistas cargan sus datos con hooks propios, no con loaders del router, asi que el router por si solo no sabe cuando la vista nueva esta lista.
+- Cada carga que pasa por `useAsyncData` se registra en un `LoadingProvider` que cuenta las cargas en curso; la cabecera muestra el indicador mientras el contador es mayor que cero.
+- El provider expone dos contextos: una funcion estable para iniciar cargas, que usan los hooks de datos, y el estado, que solo usa el indicador. Asi los hooks no se vuelven a renderizar cuando cambia el estado de carga.
+- Si los datos de la vista siguiente ya estan en cache, la transicion es inmediata y el indicador apenas se ve: es el efecto esperado de la cache.
+
 **Cache**
 
 - El listado se guarda en `localStorage` con la fecha en que se obtuvo; pasado un dia se descarta y se vuelve a pedir.

@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
+
+import { StartLoadingContext } from '../context/LoadingContext';
 
 export type AsyncData<T> =
   { status: 'loading' } | { status: 'success'; data: T } | { status: 'error'; error: Error };
@@ -21,26 +23,34 @@ function toError(value: unknown): Error {
  * que llegan despues de desmontar o de cambiar de recurso se ignoran.
  *
  * Como pide el enunciado, los errores se registran en consola con su traza.
+ *
+ * Cada carga se informa al LoadingContext, que controla el indicador de navegacion de la cabecera.
  */
 export function useAsyncData<T>(load: () => Promise<T>): AsyncData<T> {
   const [settled, setSettled] = useState<Settled<T> | null>(null);
+  const startLoading = useContext(StartLoadingContext);
 
   useEffect(() => {
     let isCurrent = true;
+    const endLoading = startLoading();
     load().then(
       (data) => {
+        // En el mismo ciclo que endLoading: la vista nueva y el indicador oculto se pintan juntos.
         if (isCurrent) setSettled({ load, state: { status: 'success', data } });
+        endLoading();
       },
       (reason: unknown) => {
         const error = toError(reason);
         console.error(error);
         if (isCurrent) setSettled({ load, state: { status: 'error', error } });
+        endLoading();
       },
     );
     return () => {
       isCurrent = false;
+      endLoading();
     };
-  }, [load]);
+  }, [load, startLoading]);
 
   return settled?.load === load ? settled.state : { status: 'loading' };
 }
